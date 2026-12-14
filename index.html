@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilang Dwi Permana | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #c2185b;
+            --pink-main: #ff5f9e;
+            --pink-soft: #ff8fbc;
+            --pink-light: #ffd6e7;
+            --pink-bg: #fff5f9;
+            --white: #ffffff;
+            --text: #4a3f45;
+            --muted: #7a6b72;
+            --glass: rgba(255, 255, 255, 0.72);
+            --shadow: 0 12px 30px rgba(214, 51, 132, 0.14);
+            --border: rgba(255, 182, 213, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--pink-bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(255, 143, 188, 0.18) 0%, transparent 22%),
+                radial-gradient(circle at 90% 20%, rgba(255, 214, 231, 0.7) 0%, transparent 20%),
+                radial-gradient(circle at 50% 90%, rgba(255, 143, 188, 0.12) 0%, transparent 25%);
+        }
+
+        /* Sakura petals */
+        .petal {
+            position: fixed;
+            top: -10vh;
+            background-color: #ffc2d6;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.55;
+            animation: fall linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.75; }
+            100% { transform: translateY(110vh) translateX(18vw) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 14px 0;
+            background: rgba(255, 245, 249, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 194, 214, 0.7);
+        }
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--pink-dark);
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .brand span {
+            color: var(--pink-main);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #6b5a62;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .nav-links a:hover {
+            background: #ffe3ee;
+            color: var(--pink-dark);
+        }
+        .nav-links a.nav-cta {
+            background: linear-gradient(135deg, var(--pink-main), #ff86b3);
+            color: white;
+            box-shadow: 0 6px 16px rgba(255, 95, 158, 0.28);
+        }
+        .nav-links a.nav-cta:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Layout */
+        .page {
+            position: relative;
+            z-index: 10;
+        }
+        .section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 90px 24px;
+        }
+        .section-title {
+            font-family: 'Mochiy Pop One', sans-serif;
+            font-size: 2rem;
+            color: var(--pink-dark);
+            margin-bottom: 12px;
+        }
+        .section-desc {
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+        .hero-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 46px;
+            border-radius: 32px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow);
+        }
+        .badge {
+            display: inline-block;
+            background: #fff0f6;
+            color: var(--pink-dark);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 22px;
+            border: 1px solid #ffd0e1;
+        }
+        .hero h1 {
+            font-family: 'Mochiy Pop One', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.18;
+            color: #d63384;
+            margin-bottom: 16px;
+            text-shadow: 3px 3px 0 rgba(255, 194, 214, 0.75);
+        }
+        .hero .lead {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #5f5259;
+            margin-bottom: 28px;
+            max-width: 620px;
+        }
+        .hero .lead strong { color: #b83b72; }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 0.98rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink-main), #ff86b3);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 95, 158, 0.28);
+        }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-secondary {
+            background: white;
+            color: var(--pink-dark);
+            border: 2px solid #ffd0e1;
+        }
+        .btn-secondary:hover {
+            background: #fff5f9;
+            transform: translateY(-3px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255,255,255,0.75);
+            border: 1px solid #ffdbea;
+            border-radius: 16px;
+            padding: 14px 18px;
+            min-width: 140px;
+        }
+        .stat .label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #a06a83;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .stat .value {
+            font-weight: 800;
+            color: #5a3d4a;
+            font-size: 1rem;
+        }
+
+        /* Character */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 520px;
+        }
+        .character-circle {
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            background: linear-gradient(180deg, #ffc9db 0%, #fff0f6 100%);
+            border-radius: 50%;
+            bottom: 10px;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+        }
+        .character-img {
+            position: relative;
+            width: min(100%, 430px);
+            max-height: 620px;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 24px rgba(0,0,0,0.16));
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        .sparkle {
+            position: absolute;
+            color: white;
+            text-shadow: 0 0 12px #ff8fbc;
+            animation: twinkle 2s infinite alternate;
+            z-index: 2;
+        }
+        .s1 { top: 8%; right: 12%; font-size: 2rem; }
+        .s2 { bottom: 18%; left: 6%; font-size: 1.5rem; animation-delay: 0.8s; }
+        .s3 { top: 35%; left: 0%; font-size: 2.4rem; animation-delay: 0.4s; }
+        @keyframes twinkle {
+            0% { transform: scale(0.85); opacity: 0.5; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Cards / grids */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+        .card {
+            background: rgba(255,255,255,0.78);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 22px rgba(214, 51, 132, 0.08);
+        }
+        .card h3 {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--pink-main);
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+        .card p {
+            color: #5f5259;
+            line-height: 1.9;
+            font-size: 1.02rem;
+            margin-bottom: 12px;
+        }
+        .card p:last-child { margin-bottom: 0; }
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .info-list li {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #f2c9d9;
+        }
+        .info-list li:last-child { padding-bottom: 0; border-bottom: none; }
+        .info-list .k {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #a06a83;
+        }
+        .info-list .v {
+            font-weight: 700;
+            color: #4f4047;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .focus-card {
+            background: white;
+            border: 1px solid #ffdbea;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.06);
+            transition: transform 0.25s ease;
+        }
+        .focus-card:hover { transform: translateY(-5px); }
+        .focus-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff0f6;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+        .focus-card h3 {
+            font-size: 1.05rem;
+            color: #4f4047;
+            margin-bottom: 10px;
+        }
+        .focus-card p {
+            color: #72656d;
+            line-height: 1.75;
+            font-size: 0.95rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .project-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fff8fb 100%);
+            border: 1px solid #ffdbea;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.06);
+        }
+        .project-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #b84a77;
+            background: #fff0f6;
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            border: 1px solid #ffd6e6;
+        }
+        .project-card h3 {
+            font-size: 1.15rem;
+            color: #4f4047;
+            margin-bottom: 10px;
+        }
+        .project-card p {
+            color: #72656d;
+            line-height: 1.8;
+            font-size: 0.96rem;
+        }
+
+        /* Contact */
+        .contact-card {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffffff 60%, #fff7fa 100%);
+            border: 1px solid #ffcfe0;
+            border-radius: 28px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .contact-card h3 {
+            font-family: 'Mochiy Pop One', sans-serif;
+            color: var(--pink-dark);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            color: #6b5a62;
+            line-height: 1.8;
+            max-width: 680px;
+        }
+        .contact-pill {
+            background: white;
+            border: 1px solid #ffd6e6;
+            color: #b84a77;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 6px 14px rgba(214, 51, 132, 0.06);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 24px 40px;
+            color: #8a7480;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 10;
+        }
+        .footer span { color: var(--pink-main); font-weight: 700; }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .hero-grid, .about-grid { grid-template-columns: 1fr; }
+            .hero { min-height: auto; }
+            .hero-visual { min-height: 420px; order: -1; }
+            .character-circle { width: 340px; height: 340px; }
+            .focus-grid { grid-template-columns: repeat(2, 1fr); }
+            .project-grid { grid-template-columns: 1fr; }
+            .contact-card { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 700px) {
+            .nav-inner { flex-direction: column; align-items: flex-start; }
+            .nav-links { justify-content: flex-start; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero-card { padding: 30px 22px; }
+            .section { padding: 72px 20px; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .character-img { max-height: 460px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="petals-container"></div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="#beranda">🌸 Gilang<span>.dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#fokus">Fokus Belajar</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak" class="nav-cta">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <!-- Hero -->
+        <section class="section hero" id="beranda">
+            <div class="hero-grid">
+                <div class="hero-card">
+                    <span class="badge">✨ Student • Coding • Cybersecurity</span>
+                    <h1>Gilang Dwi<br>Permana</h1>
+                    <p class="lead">
+                        Halo! Aku <strong>Gilang</strong>, siswa kelas 9 SMP yang suka dunia teknologi.
+                        Aku lagi belajar <strong>coding</strong> dan <strong>cybersecurity</strong> dari dasar, pelan-pelan tapi konsisten.
+                        Website ini adalah ruang kecil buat kenalan dengan aku dan perjalanan belajarku.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+                        <a href="#tentang" class="btn btn-secondary">Tentang Aku</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="label">Status</span>
+                            <span class="value">Pelajar SMP</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Minat</span>
+                            <span class="value">Coding & Security</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Mode Belajar</span>
+                            <span class="value">Step by step</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="character-circle"></div>
+                    <div class="sparkle s1">✦</div>
+                    <div class="sparkle s2">✧</div>
+                    <div class="sparkle s3">✨</div>
+                    <img src="https://static.wikia.nocookie.net/watanare/images/e/ed/Renako_Anime2.png/revision/latest?cb=20250617031001" alt="Renako Amaori" class="character-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang -->
+        <section class="section" id="tentang">
+            <h2 class="section-title">Tentang Aku</h2>
+            <p class="section-desc">Sedikit cerita tentang siapa aku, apa yang aku suka, dan kenapa aku tertarik dengan dunia teknologi.</p>
+            <div class="about-grid">
+                <div class="card">
+                    <h3>Hai, aku Gilang! 👋</h3>
+                    <p>
+                        Aku <strong>Gilang Dwi Permana</strong>, siswa kelas 9 SMP yang punya rasa penasaran besar pada teknologi.
+                        Aku suka mempelajari hal baru, terutama yang berhubungan dengan <strong>pemrograman</strong> dan <strong>keamanan siber</strong>.
+                    </p>
+                    <p>
+                        Buatku, belajar teknologi itu bukan cuma soal jadi jago cepat-cepat, tapi soal memahami dasar dengan benar.
+                        Aku masih pemula, dan aku menikmati proses berkembang sedikit demi sedikit setiap hari.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Profil Singkat</h3>
+                    <ul class="info-list">
+                        <li>
+                            <span class="k">Nama</span>
+                            <span class="v">Gilang Dwi Permana</span>
+                        </li>
+                        <li>
+                            <span class="k">Pendidikan</span>
+                            <span class="v">Siswa Kelas 9 SMP</span>
+                        </li>
+                        <li>
+                            <span class="k">Minat Utama</span>
+                            <span class="v">Coding, Cybersecurity, Game Dev</span>
+                        </li>
+                        <li>
+                            <span class="k">Tujuan</span>
+                            <span class="v">Membangun fondasi teknologi yang kuat</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fokus Belajar -->
+        <section class="section" id="fokus">
+            <h2 class="section-title">Fokus Belajar</h2>
+            <p class="section-desc">Hal-hal yang sedang aku pelajari dan kembangkan saat ini untuk membangun skill dari dasar.</p>
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <div class="focus-icon">🌐</div>
+                    <h3>Jaringan Dasar</h3>
+                    <p>Memahami konsep dasar jaringan seperti IP, port, DNS, dan cara internet bekerja.</p>
+                </div>
+                <div class="focus-card">
+                    <div class="focus-icon">🐧</div>
+                    <h3>Linux</h3>
+                    <p>Belajar command line, struktur sistem, dan dasar-dasar Linux untuk fondasi cybersecurity.</p>
+                </div>
+                <div class="focus-card">
+                    <div class="focus-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Melatih logika pemrograman dengan Python lewat latihan kecil yang konsisten.</p>
+                </div>
+                <div class="focus-card">
+                    <div class="focus-icon">🎮</div>
+                    <h3>Game Pixel Art</h3>
+                    <p>Mencoba membuat proyek game sederhana untuk menggabungkan kreativitas dan coding.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyek -->
+        <section class="section" id="proyek">
+            <h2 class="section-title">Proyek & Eksperimen</h2>
+            <p class="section-desc">Beberapa hal kecil yang sedang aku kerjakan sebagai bagian dari proses belajar.</p>
+            <div class="project-grid">
+                <div class="project-card">
+                    <span class="project-tag">Web</span>
+                    <h3>Website Portofolio</h3>
+                    <p>Website personal dengan tema anime pink untuk memperkenalkan diri, minat, dan perjalanan belajarku di dunia teknologi.</p>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Game Dev</span>
+                    <h3>Mini Kingdom Game</h3>
+                    <p>Eksperimen game 2D sederhana bergaya pixel art untuk belajar logika game, animasi, dan interaksi dasar.</p>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Learning</span>
+                    <h3>Latihan Python & Linux</h3>
+                    <p>Kumpulan latihan dasar untuk memperkuat pemahaman command line, scripting, dan cara berpikir seperti programmer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak -->
+        <section class="section" id="kontak">
+            <h2 class="section-title">Kontak</h2>
+            <p class="section-desc">Mau kenalan atau lihat perkembangan belajarku? Bagian ini bisa dikembangkan nanti.</p>
+            <div class="contact-card">
+                <div>
+                    <h3>Let’s grow together! 🌸</h3>
+                    <p>
+                        Aku masih di awal perjalanan, tapi selalu terbuka untuk belajar hal baru.
+                        Ke depannya, bagian ini bisa diisi dengan link media sosial, GitHub, atau kontak lainnya.
+                    </p>
+                </div>
+                <div class="contact-pill">Portfolio by Gilang Dwi Permana</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Dibuat dengan semangat belajar oleh <span>Gilang Dwi Permana</span> • 2026
+    </footer>
+
+    <script>
+        // Sakura petals
+        const petalsContainer = document.getElementById('petals-container');
+        const petalCount = 28;
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 14 + 10;
+            petal.style.width = size + 'px';
+            petal.style.height = size + 'px';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            petal.style.animationDelay = (Math.random() * 6) + 's';
+            petalsContainer.appendChild(petal);
+        }
+    </script>
+</body>
+</html>
